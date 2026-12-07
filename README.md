@@ -1,4 +1,4 @@
-# llm_infra
+# miniAiEngine
 大语言模型结构、推理引擎构建、性能推理优化
 
 - 开发计划：[docs/PLAN.md](docs/PLAN.md)
