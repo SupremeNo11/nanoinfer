@@ -1,4 +1,4 @@
-# llm_infra 开发计划
+# nanoinfer 开发计划
 
 > 项目方向：大语言模型结构、推理引擎构建、性能推理优化
 > 基准模型：Qwen3-0.6B（已下载至 `models/Qwen3-0.6B`）
@@ -122,12 +122,12 @@
 ## 八、目录结构规划
 
 ```
-llm_infra/
+nanoinfer/
 ├── docs/                    # 文档与阶段报告
 ├── models/                  # 权重目录（.gitignore 忽略，不入库）
 │   └── Qwen3-0.6B/
 ├── src/
-│   └── llm_infra/           # 唯一包名，避免顶层包冲突
+│   └── nanoinfer/           # 唯一包名，避免顶层包冲突
 │       ├── model/           # 阶段一：从零模型实现
 │       ├── engine/          # 阶段二：推理引擎（scheduler/batch/kv_cache）
 │       └── server/          # 阶段二：HTTP 服务

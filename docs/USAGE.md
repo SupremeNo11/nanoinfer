@@ -1,4 +1,4 @@
-# llm_infra 使用手册（uv 篇）
+# nanoinfer 使用手册（uv 篇）
 
 > 面向对象：初次接触本项目的开发者
 > 核心工具：[uv](https://docs.astral.sh/uv/) —— 一个用 Rust 编写的 Python 包与环境管理器，替代 `pip + venv + pip-tools` 的组合
@@ -30,7 +30,7 @@ uv --version   # 输出 uv 0.13.1 或更高
 
 ```bash
 git clone <本项目仓库地址>
-cd llm_infra
+cd nanoinfer
 uv sync --all-extras
 ```
 
@@ -44,8 +44,8 @@ uv sync --all-extras
 3. **按锁文件精确安装**：uv 读取 [pyproject.toml](../pyproject.toml) 声明的依赖 + [uv.lock](../uv.lock) 锁定的**精确版本**，从清华镜像下载并安装。
    > 为什么不直接 `pip install`？—— pyproject 里只写了 `torch>=2.0` 这类**范围约束**，不同时间安装会得到不同版本，导致"我这能跑你那不能跑"。uv.lock 把解析结果（含每个包的哈希值）固化下来，任何人在任何机器上执行 `uv sync` 都得到**完全一致**的环境。这就是"可复现构建"，也是 uv.lock 必须提交进 git 的原因。
 
-4. **安装项目自身**：因为 pyproject.toml 定义了 `[build-system]`，uv 会把 `src/llm_infra` 包以 **editable（可编辑）模式**安装进 `.venv`。
-   > editable 意味着 `.venv` 里的包只是指向 `src/llm_infra/` 的引用——你改源码后**无需重新安装**，`import llm_infra` 立即生效。src 布局（代码放 `src/` 下而非项目根）则强制你必须"安装后使用"，避免误从当前目录 import 未安装版本。
+4. **安装项目自身**：因为 pyproject.toml 定义了 `[build-system]`，uv 会把 `src/nanoinfer` 包以 **editable（可编辑）模式**安装进 `.venv`。
+   > editable 意味着 `.venv` 里的包只是指向 `src/nanoinfer/` 的引用——你改源码后**无需重新安装**，`import nanoinfer` 立即生效。src 布局（代码放 `src/` 下而非项目根）则强制你必须"安装后使用"，避免误从当前目录 import 未安装版本。
 
 5. **`--all-extras` 的含义**：pyproject.toml 里把依赖分了组——基础依赖（torch/transformers 等）、`server` 组（fastapi/uvicorn）、`dev` 组（pytest）。`--all-extras` 表示全装；若只 `uv sync` 则只装基础组。
    > extras 适合"可选功能"：不部署服务的人不必下载 uvicorn。
@@ -91,12 +91,12 @@ uv run python scripts/download_model.py
 ## 4. 关键文件一览
 
 ```
-llm_infra/
+nanoinfer/
 ├── .python-version    # uv 据此选择 Python 版本（原理见 §1.1）
 ├── pyproject.toml      # 依赖"范围"声明 + 构建配置 + 镜像配置 → 提交 git
 ├── uv.lock             # 依赖"精确"锁定（含哈希）→ 提交 git
 ├── .venv/              # 虚拟环境（uv 生成）→ .gitignore 忽略，可随时删掉重建
-├── src/llm_infra/      # 源码（editable 安装，改动即时生效）
+├── src/nanoinfer/      # 源码（editable 安装，改动即时生效）
 ├── scripts/            # 工具脚本
 ├── models/             # 模型权重 → 不入 git
 └── docs/               # 文档（本手册所在）
@@ -109,7 +109,7 @@ llm_infra/
 ## 5. 换机器 / CI 场景
 
 ```bash
-git clone <repo> && cd llm_infra
+git clone <repo> && cd nanoinfer
 uv sync --all-extras          # 有网即可，Python/依赖/包自身全自动
 uv run python scripts/download_model.py   # 拉权重
 uv run pytest                 # 验证环境正确
@@ -121,7 +121,7 @@ uv run pytest                 # 验证环境正确
 
 ## 6. 常见问题
 
-**Q1：为什么 `python xxx.py` 报 `ModuleNotFoundError: No module named 'llm_infra'`？**
+**Q1：为什么 `python xxx.py` 报 `ModuleNotFoundError: No module named 'nanoinfer'`？**
 因为直接敲 `python` 用的是 shell 当前 PATH 里的解释器（如 miniconda），不是项目 `.venv`。用 `uv run python xxx.py`，或先 `source .venv/bin/activate` 再用 `python`。
 
 **Q2：`uv run` 很慢？**
