@@ -219,7 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# ---- llm_infra ----
+# ---- nanoinfer ----
 # 模型权重与大文件（不入库，用 scripts/download_model.py 重新获取）
 models/
 *.safetensors
@@ -231,3 +231,4 @@ models/
 data/
 runs/
 outputs/
+.omo/
