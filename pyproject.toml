@@ -1,5 +1,5 @@
 [project]
-name = "llm-infra"
+name = "nanoinfer"
 version = "0.1.0"
 description = "大语言模型结构、推理引擎构建、性能推理优化"
 readme = "README.md"
@@ -31,5 +31,5 @@ where = ["src"]
 
 # 国内镜像加速（rtx 环境 PyPI 直连较慢）
 [[tool.uv.index]]
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+url = "https://mirrors.aliyun.com/pypi/simple/"
 default = true
