@@ -17,7 +17,7 @@ def main() -> None:
         None (None): None
 
     Returns:
-
+    
         None: None
 
     Examples:
@@ -71,6 +71,7 @@ def main() -> None:
     # 释放资源
     # -----------------------------------------------------------------------------
     llm.close()
+
 
 
 if __name__ == "__main__":
